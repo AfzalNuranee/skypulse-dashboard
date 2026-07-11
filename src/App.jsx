@@ -104,13 +104,12 @@ export default function App() {
           {tab === "History"       && <History history={history} onSelect={pickFlight} />}
         </div>
       </div>
-
-      {showModal && (
+      {/* {showModal && (
         <SupabaseModal
           onClose={() => setShowModal(false)}
           onSave={(url, key) => { setCredentials(url, key); setShowModal(false); }}
         />
-      )}
+      )} */}
     </div>
   );
 }

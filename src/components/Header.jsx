@@ -93,7 +93,7 @@ export default function Header({ flights, liveMode, loading, error, stats, sbCon
       </div>
 
       {/* Supabase */}
-      <button onClick={onSupabaseClick} style={{
+      {/* <button onClick={onSupabaseClick} style={{
         padding: "5px 10px", fontSize: 10, letterSpacing: "0.08em",
         background: sbConnected ? "#1a3a2a" : "#2a1e10",
         border: `1px solid ${sbConnected ? "var(--green)" : "var(--orange)"}`,
@@ -101,7 +101,7 @@ export default function Header({ flights, liveMode, loading, error, stats, sbCon
         borderRadius: 2, cursor: "pointer", fontFamily: "var(--font-mono)", flexShrink: 0,
       }}>
         {sbConnected ? "● SUPABASE" : "○ SUPABASE"}
-      </button>
+      </button> */}
 
       {/* Pulse */}
       <div style={{ display: "flex", alignItems: "center", gap: 5, flexShrink: 0 }}>
