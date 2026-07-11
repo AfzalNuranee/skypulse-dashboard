@@ -1,0 +1,182 @@
+/* SkyPulse — Global Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:       #0e0b08;
+  --bg2:      #130f0b;
+  --bg3:      #1a1208;
+  --bg4:      #221808;
+  --bdr:      #2a1e12;
+  --bdr2:     #3a2c1e;
+  --bdr3:     #5a4030;
+  --gold:     #c8a050;
+  --gold2:    #e8c870;
+  --dim:      #8a7060;
+  --faint:    #4a3020;
+  --text:     #f0e2c0;
+  --green:    #2d8a4f;
+  --red:      #c84a3a;
+  --orange:   #c87c2a;
+  --blue:     #4a8ac8;
+
+  --status-enroute-bg:    #1a3a2a;
+  --status-enroute-c:     #4aaa7a;
+  --status-landed-bg:     #1a2a3a;
+  --status-landed-c:      #4a8ac8;
+  --status-delayed-bg:    #3a1a0e;
+  --status-delayed-c:     #c87c2a;
+  --status-scheduled-bg:  #2a2218;
+  --status-scheduled-c:   #8a7a62;
+
+  --font-mono: "Courier New", Courier, monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bdr2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bdr3); }
+
+/* Animations */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Table base */
+table { border-collapse: collapse; width: 100%; }
+th {
+  text-align: left;
+  padding: 5px 7px;
+  color: var(--faint);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--bdr);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+th:hover { color: var(--gold); }
+td { padding: 5px 7px; border-bottom: 1px solid var(--bdr); font-size: 11px; }
+tr:hover td { background: var(--bg4); cursor: pointer; }
+
+/* Inputs & selects */
+input, select {
+  background: var(--bg3);
+  border: 1px solid var(--bdr2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-radius: 2px;
+  outline: none;
+}
+input { padding: 5px 8px; }
+select { padding: 4px 6px; cursor: pointer; }
+input:focus, select:focus { border-color: var(--gold); }
+
+/* Utility */
+.lbl {
+  color: var(--faint);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--bdr);
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-card {
+  background: var(--bg3);
+  border: 1px solid var(--bdr);
+  border-radius: 3px;
+  padding: 9px 10px;
+}
+.stat-card .stat-label {
+  color: var(--faint);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.stat-card .stat-value {
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+
+.badge {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.progress-bar {
+  background: var(--bg);
+  height: 3px;
+  border-radius: 2px;
+  margin: 5px 0;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--gold);
+  transition: width 0.8s ease;
+}
+
+.btn {
+  font-family: var(--font-mono);
+  cursor: pointer;
+  border-radius: 2px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border: 1px solid var(--bdr2);
+  background: none;
+  color: var(--gold);
+  transition: background 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--bg4); }
+.btn:disabled { color: var(--faint); cursor: default; }
+.btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 700; }
